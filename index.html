@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Present Simple Practice</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:linear-gradient(135deg,#4facfe,#00f2fe);margin:0;padding:40px}
+.container{max-width:950px;margin:auto;background:white;padding:35px;border-radius:16px;box-shadow:0 20px 40px rgba(0,0,0,0.15)}
+h1{text-align:center;margin-bottom:5px}
+.subtitle{text-align:center;margin-bottom:30px;color:#666}
+.section{margin-top:35px;margin-bottom:10px;font-weight:600;font-size:18px;color:#333}
+.question{margin-bottom:16px;padding:16px;border-radius:10px;border:1px solid #eee;transition:0.2s}
+.question:hover{background:#f7fbff}
+.options label{margin-right:14px;cursor:pointer}
+input[type=text]{padding:6px 8px;border-radius:6px;border:1px solid #ccc;margin-top:8px}
+button{background:#4facfe;border:none;color:white;padding:14px 22px;font-size:16px;border-radius:10px;cursor:pointer;margin-top:25px;transition:0.2s}
+button:hover{background:#3793ff}
+.correct{color:#1aa34a;font-weight:600;margin-left:10px}
+.wrong{color:#e53935;font-weight:600;margin-left:10px}
+.scorebox{margin-top:30px;padding:18px;background:#f3f7ff;border-radius:10px;text-align:center;font-size:20px;font-weight:600}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Present Simple Practice</h1>
+<p class="subtitle">5 exercise types • 10 questions each</p>
+
+<form id="quiz"></form>
+
+<div style="text-align:center">
+<button onclick="checkAnswers()" type="button">Check Answers</button>
+</div>
+
+<div id="score" class="scorebox"></div>
+
+</div>
+
+<script>
+
+const questions=[
+
+// TO BE (10)
+{type:"choice",q:"I ___ a student.",name:"q1",options:["am","is","are"],a:"am"},
+{type:"choice",q:"She ___ my sister.",name:"q2",options:["am","is","are"],a:"is"},
+{type:"choice",q:"They ___ at home.",name:"q3",options:["am","is","are"],a:"are"},
+{type:"choice",q:"He ___ my teacher.",name:"q4",options:["am","is","are"],a:"is"},
+{type:"choice",q:"We ___ ready.",name:"q5",options:["am","is","are"],a:"are"},
+{type:"choice",q:"It ___ very cold.",name:"q6",options:["am","is","are"],a:"is"},
+{type:"choice",q:"You ___ very kind.",name:"q7",options:["am","is","are"],a:"are"},
+{type:"choice",q:"My parents ___ busy.",name:"q8",options:["am","is","are"],a:"are"},
+{type:"choice",q:"The dog ___ cute.",name:"q9",options:["am","is","are"],a:"is"},
+{type:"choice",q:"My friends ___ here.",name:"q10",options:["am","is","are"],a:"are"},
+
+// VERB S / ES (10)
+{type:"choice",q:"She ___ to school every day.",name:"q11",options:["go","goes"],a:"goes"},
+{type:"choice",q:"Tom ___ football.",name:"q12",options:["play","plays"],a:"plays"},
+{type:"choice",q:"My father ___ coffee.",name:"q13",options:["drink","drinks"],a:"drinks"},
+{type:"choice",q:"They ___ TV at night.",name:"q14",options:["watch","watches"],a:"watch"},
+{type:"choice",q:"The dog ___ very fast.",name:"q15",options:["run","runs"],a:"runs"},
+{type:"choice",q:"Anna ___ English every day.",name:"q16",options:["study","studies"],a:"studies"},
+{type:"choice",q:"My brother ___ games.",name:"q17",options:["play","plays"],a:"plays"},
+{type:"choice",q:"The teacher ___ us grammar.",name:"q18",options:["teach","teaches"],a:"teaches"},
+{type:"choice",q:"The baby ___ a lot.",name:"q19",options:["cry","cries"],a:"cries"},
+{type:"choice",q:"The cat ___ on the sofa.",name:"q20",options:["sleep","sleeps"],a:"sleeps"},
+
+// DO / DOES (10)
+{type:"choice",q:"___ she like coffee?",name:"q21",options:["Do","Does"],a:"Does"},
+{type:"choice",q:"___ they play football?",name:"q22",options:["Do","Does"],a:"Do"},
+{type:"choice",q:"___ he work here?",name:"q23",options:["Do","Does"],a:"Does"},
+{type:"choice",q:"___ you study English?",name:"q24",options:["Do","Does"],a:"Do"},
+{type:"choice",q:"She ___ not like milk.",name:"q25",options:["do","does"],a:"does"},
+{type:"choice",q:"We ___ not watch TV.",name:"q26",options:["do","does"],a:"do"},
+{type:"choice",q:"He ___ not play games.",name:"q27",options:["do","does"],a:"does"},
+{type:"choice",q:"___ Tom live here?",name:"q28",options:["Do","Does"],a:"Does"},
+{type:"choice",q:"___ they work on Sunday?",name:"q29",options:["Do","Does"],a:"Do"},
+{type:"choice",q:"She ___ not eat meat.",name:"q30",options:["do","does"],a:"does"},
+
+// VERB IN BRACKETS (10)
+{type:"text",q:"She (study) ______ English every day.",name:"q31",a:"studies"},
+{type:"text",q:"My mother (cook) ______ dinner every evening.",name:"q32",a:"cooks"},
+{type:"text",q:"They (play) ______ football after school.",name:"q33",a:"play"},
+{type:"text",q:"Tom (watch) ______ TV at night.",name:"q34",a:"watches"},
+{type:"text",q:"My brother (read) ______ books.",name:"q35",a:"reads"},
+{type:"text",q:"We (study) ______ English.",name:"q36",a:"study"},
+{type:"text",q:"The dog (run) ______ fast.",name:"q37",a:"runs"},
+{type:"text",q:"Anna (like) ______ coffee.",name:"q38",a:"likes"},
+{type:"text",q:"They (work) ______ in an office.",name:"q39",a:"work"},
+{type:"text",q:"My father (drive) ______ to work.",name:"q40",a:"drives"},
+
+// FREQUENCY (10)
+{type:"text",q:"I ______ go to the gym. (often)",name:"q41",a:"often"},
+{type:"text",q:"She ______ drinks coffee. (never)",name:"q42",a:"never"},
+{type:"text",q:"They ______ watch TV at night. (usually)",name:"q43",a:"usually"},
+{type:"text",q:"I ______ eat breakfast at 7. (always)",name:"q44",a:"always"},
+{type:"text",q:"We ______ go to the cinema. (sometimes)",name:"q45",a:"sometimes"},
+{type:"text",q:"He ______ plays football. (often)",name:"q46",a:"often"},
+{type:"text",q:"She ______ studies at night. (usually)",name:"q47",a:"usually"},
+{type:"text",q:"They ______ eat fast food. (rarely)",name:"q48",a:"rarely"},
+{type:"text",q:"I ______ drink tea. (sometimes)",name:"q49",a:"sometimes"},
+{type:"text",q:"He ______ goes to bed late. (never)",name:"q50",a:"never"}
+
+];
+
+const quiz=document.getElementById("quiz");
+
+questions.forEach((item,i)=>{
+const div=document.createElement("div");
+div.className="question";
+let html=`<b>${i+1}. ${item.q}</b><br>`;
+
+if(item.type==="choice"){
+html+="<div class='options'>";
+item.options.forEach(opt=>{
+html+=`<label><input type='radio' name='${item.name}' value='${opt}'> ${opt}</label>`;
+});
+html+="</div>";
+}else{
+html+=`<input type='text' name='${item.name}'>`;
+}
+
+html+=`<span id='r${i}'></span>`;
+div.innerHTML=html;
+quiz.appendChild(div);
+});
+
+function checkAnswers(){
+let score=0;
+
+questions.forEach((item,i)=>{
+let result=document.getElementById("r"+i);
+let userAnswer;
+
+if(item.type==="choice"){
+let q=document.querySelector(`input[name=${item.name}]:checked`);
+userAnswer=q? q.value : null;
+}else{
+let q=document.querySelector(`input[name=${item.name}]`);
+userAnswer=q.value.trim().toLowerCase();
+}
+
+if(userAnswer===item.a.toLowerCase()){
+result.innerHTML="<span class='correct'>✔ Correct</span>";
+score++;
+}else{
+result.innerHTML=`<span class='wrong'>✘ Wrong (Correct: ${item.a})</span>`;
+}
+
+});
+
+document.getElementById("score").innerText=`Your Score: ${score} / ${questions.length}`;
+window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});
+}
+
+</script>
+
+</body>
+</html>
